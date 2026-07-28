@@ -29,3 +29,7 @@ git switch 01-ts-1 - переключить на "товю" гілку
 git checkout -b 02-ts-2 upstream/02-ts-2  переключить явно на гілку апстріма
 git checkout -b 02-ts-2 origin/02-ts-2    переключить явно на гілку локально( якщо є видасть помилку, якщо нема зробить копію)
 ( якщо без -b тоді він просто переключить без створення)
+
+
+Виконай одну команду — вона знайде всі гілки з upstream, яких ще немає у тебе, і створить їх локально:
+git fetch upstream && git branch -r | grep 'upstream/' | grep -v 'HEAD' | while read remote; do git branch --track "${remote#upstream/}" "$remote" 2>/dev/null || true; done
