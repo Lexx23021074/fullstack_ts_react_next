@@ -1,3 +1,66 @@
+/////Заняття 2. Перелічення (enum)
+// enum Status {
+//   Loading,
+//   Success,
+//   Error,
+// }
+
+// // let requestStatus: Status = Status.Loading;
+// // console.log(requestStatus); // 0
+// let requestStatus: Status = Status.Success;
+// console.log(requestStatus); // 1
+// let requestStatus: Status = Status.Error;
+// console.log(requestStatus); // 2
+// //TypeScript автоматично присвоює числові значення (0, 1, 2) кожному елементу, починаючи з 0. Також можна вказати власні значення:
+// enum Status {
+//   Loading = 1,
+//   Success = 200,
+//   Error = 500
+// }
+
+// console.log(Status.Success); // 200
+
+//Рядкові значення
+enum Role {
+  Admin = "ADMIN",
+  User = "USER",
+  Guest = "GUEST",
+}
+
+let userRole: Role = Role.Admin;
+console.log(userRole); // "ADMIN"
+
+//Enum чи Union Type?
+// Enum – це список іменованих констант, які можна використовувати як змінні.
+// Union Type – це просто список допустимих значень, які можна присвоювати змінним.
+// У деяких випадках Union Type (|) може бути простішою альтернативою.
+// type Status = "loading" | "success" | "error";
+
+// let requestStatus: Status = "loading";
+// console.log(requestStatus); // "loading"
+// Використовуй enum, якщо:
+// Потрібен конкретний набір значень, який можна перераховувати (наприклад, Object.values(Status)).
+// Значення можуть мати чіткі асоціації (наприклад, Success = 200, Error = 500).
+// Використовується у великому проєкті з інтеграцією у сторонні API або з константними значеннями (наприклад, ролі користувачів, статуси замовлення).
+// enum Role {
+//   Admin = "ADMIN",
+//   User = "USER",
+//   Guest = "GUEST"
+// }
+
+// const getRoleName = (role: Role) => {
+//   return `Your role is: ${role}`;
+// }
+
+// console.log(getRoleName(Role.Admin)); // "Your role is: ADMIN"
+
+//
+//
+//
+
+//
+
+///teachers
 /**
  * Перелічення (enum) - це список іменованих констант, які можна використовувати як значення, а не тип.
  *
