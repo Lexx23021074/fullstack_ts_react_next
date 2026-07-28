@@ -1,3 +1,73 @@
+///Типізація функцій
+// //Типізація аргументів
+// function greet(name: string, age: number): void {
+//   console.log(`Hello, my name is ${name} and I am ${age} years old.`);
+// }
+// greet("Alice", 30); // ✅
+// greet(25, "Alice"); // ❌ Error: Argument of type 'number' is not assignable to parameter of type 'string'.
+
+// //Тип значення, яке повертає функція
+// function sum(a: number, b: number): number {
+//   return a + b;
+// }
+// const result = sum(5, 10); // ✅ result матиме тип number
+// console.log("result", result);
+// function sum(a: number, b: number): number {
+//   return "I'm a string"; // ❌ Error: Type 'string' is not assignable to type 'number'
+// }
+// function sum(a: number, b: number) {
+//   return a + b;
+// }
+
+// const result = sum(5, 10); // ✅ TypeScript виведе тип як number
+
+// // // TASK
+// interface User {
+//   id: number;
+//   name: string;
+// }
+// const getUserNames = (users: User[]): string[] => {
+//   return users.map((user) => user.name);
+// };
+// const userList: User[] = [
+//   { id: 1, name: "Alice" },
+//   { id: 2, name: "Bob" },
+//   { id: 3, name: "John" },
+// ];
+
+// const names = getUserNames(userList);
+// console.log("names", names);
+// // //Опціональні параметри
+// function greet(name: string, age?: number) {
+//   if (age !== undefined) {
+//     console.log(`Hello, my name is ${name} and I am ${age}  years old.`);
+//   } else {
+//     console.log(`Hello, my name is ${name}.`);
+//   }
+// }
+// greet("Alice", 30); // ✅
+// greet("Bob"); // ✅
+// greet("Jacob", true); // ❌
+// // //Function Type (Тип функції)
+// type AddFunction = (a: number, b: number) => number;
+
+// const add: AddFunction = (x, y) => x + y;
+
+// console.log(add(2, 3)); // 5
+// const incorrectAdd: AddFunction = (x: string, y: string) => x + y;
+// console.log("", incorrectAdd);
+// // ❌ Error: Type '(x: string, y: string) => string' is
+// // not assignable to type '(a: number, b: number) => number'.
+// //
+
+//
+
+//
+
+//
+
+//
+
 /**
  * - Типізація функцій
  * - Типізація аргументів
