@@ -5,10 +5,7 @@
 
 // import { useState } from "react";
 
-// interface Values {
-//   x: number;
-//   y: number;
-// }
+// const [number, setNumber] = useState(() => calc())
 
 // export default function App() {
 //   const [values, setValues] = useState<Values>({ x: 0, y: 0 });
