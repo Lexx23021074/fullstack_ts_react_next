@@ -5,6 +5,9 @@ import SearchForm from "./SearchForm";
 import type { Article } from "../types/article";
 import ArticleList from "./ArticleList";
 
+// це для прикладу виклик "секретних" даних з файлу .env
+// const myKey = import.meta.env.VITE_API_KEY;
+
 interface ArticlesHttpResponse {
   hits: Article[];
 }
