@@ -1,59 +1,59 @@
-import { useState } from "react";
 import axios from "axios";
-import OrderForm from "./OrderForm";
-import SearchForm from "./SearchForm";
-import type { Article } from "../types/article";
-import ArticleList from "./ArticleList";
+import { useEffect, useState } from "react";
+import Timer from "../Timer";
+import Modal from "./Modal";
 
-// це для прикладу виклик "секретних" даних з файлу .env
-// const myKey = import.meta.env.VITE_API_KEY;
-
-interface ArticlesHttpResponse {
-  hits: Article[];
+interface Character {
+  name: string;
+  height: number;
 }
 
 export default function App() {
-  const [articles, setArticles] = useState<Article[]>([]);
-  const [isLoading, setIsLoading] = useState<false | true>(false);
-  const [isError, setIsError] = useState(false);
+  const [count, setCount] = useState(0);
+  const [person, setPerson] = useState<Character | null>(null);
+  const [clicks, setClicks] = useState(0);
+  const [isOpen, setIsOpen] = useState(false);
+  const [isModalOpen, setIsModalOpen] = useState(false);
+  const openModal = () => setIsModalOpen(true);
 
-  const handleSearch = async (topic: string) => {
-    try {
-      setIsLoading(true);
-      setIsError(false);
+  const closeModal = () => setIsModalOpen(false);
 
-      const response = await axios.get<ArticlesHttpResponse>(
-        `https://hn.algolia.com/api/v1/search?query=${topic}`,
+  useEffect(() => {
+    console.log(`Effect ran for: ${count}`);
+
+    console.log("You can see me only once!");
+    // 1. Оголошуємо асинхронну функцію
+    async function fetchChracter() {
+      const response = await axios.get(
+        `https://swapi.info/api/people/${count}`,
       );
-
-      setArticles(response.data.hits);
-    } catch {
-      setIsError(true);
-    } finally {
-      setIsLoading(false);
+      setPerson(response.data);
     }
-  };
-
-  const handleOrder = (data: string) => {
-    console.log("Order received from ", data);
-  };
-
+    // 2. Викликаємо її одразу після оголошення
+    fetchChracter();
+  }, [count]);
   return (
     <>
-      <h1>Place your order</h1>
-      <OrderForm onSubmit={handleOrder} />
-      <SearchForm onSubmit={handleSearch} />
-
-      {/* 1. Індикатор завантаження */}
-      {isLoading && <p>Loading data, please wait...</p>}
-
-      {/* 2. Повідомлення про помилку */}
-      {isError && (
-        <p>Whoops, something went wrong! Please try reloading this page!</p>
-      )}
-
-      {/* 3. Список статей (перевірте назву пропа: items чи itms) */}
-      {articles.length > 0 && <ArticleList items={articles} />}
+      <h2>The count is {count}</h2>
+      <button onClick={() => setCount(count + 1)}>Get next character</button>
+      <button onClick={() => setClicks(clicks + 1)}>
+        You clicked {clicks} times
+      </button>
+      <button onClick={() => setIsOpen(!isOpen)}>
+        {isOpen ? "Hide timer" : "Show timer"}
+      </button>
+      {isOpen && <Timer />}
+      <pre>{JSON.stringify(person, null, 2)}</pre>
+      <div>
+        <h1>Main content of the page</h1>
+        <button onClick={openModal}>Open modal</button>
+        {isModalOpen && (
+          <Modal onClose={closeModal}>
+            <h2>Modal Title</h2>
+            <p>This is some content inside the modal.</p>
+          </Modal>
+        )}
+      </div>
     </>
   );
 }
