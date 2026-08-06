@@ -11,7 +11,15 @@ interface Character {
 export default function App() {
   const [count, setCount] = useState(0);
   const [person, setPerson] = useState<Character | null>(null);
-  const [clicks, setClicks] = useState(0);
+  // const [clicks, setClicks] = useState(0);
+  const [clicks, setClicks] = useState(() => {
+    const savedClicks = window.localStorage.getItem("saved-clicks");
+    if (savedClicks !== null) {
+      return JSON.parse(savedClicks);
+    }
+    return 0;
+  });
+
   const [isOpen, setIsOpen] = useState(false);
   const [isModalOpen, setIsModalOpen] = useState(false);
   const openModal = () => setIsModalOpen(true);
@@ -32,6 +40,9 @@ export default function App() {
     // 2. Викликаємо її одразу після оголошення
     fetchChracter();
   }, [count]);
+  useEffect(() => {
+    localStorage.setItem("saved-clicks", JSON.stringify(clicks));
+  }, [clicks]);
   return (
     <>
       <h2>The count is {count}</h2>
@@ -39,6 +50,7 @@ export default function App() {
       <button onClick={() => setClicks(clicks + 1)}>
         You clicked {clicks} times
       </button>
+      <button onClick={() => setClicks(0)}>Reset</button>
       <button onClick={() => setIsOpen(!isOpen)}>
         {isOpen ? "Hide timer" : "Show timer"}
       </button>
