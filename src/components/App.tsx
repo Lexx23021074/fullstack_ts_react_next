@@ -4,14 +4,18 @@ import { useQuery, keepPreviousData } from "@tanstack/react-query";
 import SearchForm from "./SearchForm";
 import ArticleList from "./ArticleList";
 import { fetchArticles } from "../services/articleService";
+import ReactPaginate from 'react-paginate';
+import Pagination from './Pagination';
 
 export default function App() {
-  const [topic, setTopic] = useState("");
+const [topic, setTopic] = useState('');
+
   const [currentPage, setCurrentPage] = useState(1);
-  const { data, isLoading, isError } = useQuery({
-    queryKey: ["articles", topic, currentPage],
+
+  const { data, isLoading, isError, isSuccess } = useQuery({
+    queryKey: ['articles', topic, currentPage],
     queryFn: () => fetchArticles(topic, currentPage),
-    enabled: topic !== "",
+    enabled: topic !== '',
     placeholderData: keepPreviousData,
   });
 
@@ -21,6 +25,24 @@ export default function App() {
     setTopic(newTopic);
     setCurrentPage(1);
   };
+
+
+
+  // const [topic, setTopic] = useState("");
+  // const [currentPage, setCurrentPage] = useState(1);
+  // const { data, isLoading, isError } = useQuery({
+  //   queryKey: ["articles", topic, currentPage],
+  //   queryFn: () => fetchArticles(topic, currentPage),
+  //   enabled: topic !== "",
+  //   placeholderData: keepPreviousData,
+  // });
+
+  // const totalPages = data?.nbPages ?? 0;
+
+  // const handleSearch = async (newTopic: string) => {
+  //   setTopic(newTopic);
+  //   setCurrentPage(1);
+  // };
 
   // const fetchPerson = async (id: number) => {
   //   const response = await axios.get(`https://swapi.info/api/people/${id}`);
@@ -69,6 +91,16 @@ export default function App() {
   return (
     <>
       <SearchForm onSubmit={handleSearch} />
+      {isSuccess && totalPages > 1 && (
+        <Pagination
+          totalPages={totalPages}
+          currentPage={currentPage}
+          onPageChange={setCurrentPage}
+        />
+      )}
+
+      
+      {/* <SearchForm onSubmit={handleSearch} />
       <p>
         Current page {currentPage} | Total pages {totalPages}
       </p>
@@ -83,7 +115,7 @@ export default function App() {
         disabled={currentPage >= totalPages}
       >
         Next
-      </button>
+      </button> */}
       {/* <form action={handleSearch}>
         <input
           type="text"
@@ -96,7 +128,8 @@ export default function App() {
       {isLoading && <p>Loading...</p>}
       {isError && <p>Whoops, something went wrong! Please try again!</p>}
       {/* {isError && <p>An error occurred: {error.message}</p>} */}
-      {data && <pre>{JSON.stringify(data, null, 2)}</pre>}
+      {/*data && <pre>{JSON.stringify(data, null, 2)}</pre>*/}
+      {data && data.hits.length > 0 && <ArticleList items={data.hits} />}
     </>
   );
 }
