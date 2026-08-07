@@ -1,33 +1,38 @@
-import axios from "axios";
-import { useEffect, useState } from "react";
-import Timer from "../Timer";
-import Modal from "./Modal";
+// import SwapiExample from "./SwapiExample"
 
-interface Character {
-  name: string;
-  height: number;
-}
+import { useState } from "react";
+import SearchForm from "./SearchForm";
+import { keepPreviousData, useQuery } from "@tanstack/react-query";
+import { fetchArticles } from "../services/articleService";
+import ArticleList from "./ArticleList";
+import ReactPaginateModule from "react-paginate";
+import type { ReactPaginateProps } from "react-paginate";
+import type { ComponentType } from "react";
+type ModuleWithDefault<T> = { default: T };
+const ReactPaginate = (
+  ReactPaginateModule as unknown as ModuleWithDefault<
+    ComponentType<ReactPaginateProps>
+  >
+).default;
+
+import css from "./App.module.css";
 
 export default function App() {
-  const [count, setCount] = useState(0);
-  const [person, setPerson] = useState<Character | null>(null);
-  // const [clicks, setClicks] = useState(0);
-  const [clicks, setClicks] = useState(() => {
-    const savedClicks = window.localStorage.getItem("saved-clicks");
-    if (savedClicks !== null) {
-      return JSON.parse(savedClicks);
-    }
-    return 0;
+  const [topic, setTopic] = useState("");
+  const [currentPage, setCurrentPage] = useState(1);
+
+  const { data, isLoading, isError } = useQuery({
+    queryKey: ["articles", topic, currentPage],
+    queryFn: () => fetchArticles(topic, currentPage),
+    enabled: topic.length > 0,
+    placeholderData: keepPreviousData
+    // initialData: { hits: [], nbPages: 0 },
   });
 
-  const [isOpen, setIsOpen] = useState(false);
-  const [isModalOpen, setIsModalOpen] = useState(false);
-  const openModal = () => setIsModalOpen(true);
-
-  const closeModal = () => setIsModalOpen(false);
-
-  useEffect(() => {
-    console.log(`Effect ran for: ${count}`);
+  const handleSearch = (topic: string) => {
+    setCurrentPage(1);
+    setTopic(topic);
+  };
 
     console.log("You can see me only once!");
     // 1. Оголошуємо асинхронну функцію
@@ -45,27 +50,26 @@ export default function App() {
   }, [clicks]);
   return (
     <>
-      <h2>The count is {count}</h2>
-      <button onClick={() => setCount(count + 1)}>Get next character</button>
-      <button onClick={() => setClicks(clicks + 1)}>
-        You clicked {clicks} times
-      </button>
-      <button onClick={() => setClicks(0)}>Reset</button>
-      <button onClick={() => setIsOpen(!isOpen)}>
-        {isOpen ? "Hide timer" : "Show timer"}
-      </button>
-      {isOpen && <Timer />}
-      <pre>{JSON.stringify(person, null, 2)}</pre>
-      <div>
-        <h1>Main content of the page</h1>
-        <button onClick={openModal}>Open modal</button>
-        {isModalOpen && (
-          <Modal onClose={closeModal}>
-            <h2>Modal Title</h2>
-            <p>This is some content inside the modal.</p>
-          </Modal>
-        )}
-      </div>
+      <h1>TanStack Query</h1>
+      <SearchForm onSubmit={handleSearch} />
+      {isLoading && <strong>Loading...</strong>}
+      {isError && <strong>Error!</strong>}
+      <ReactPaginate
+        breakLabel="..."
+        nextLabel=">"
+        onPageChange={({ selected }) => setCurrentPage(selected + 1)}
+        pageRangeDisplayed={5}
+        pageCount={data?.nbPages ?? 0}
+        previousLabel="<"
+        renderOnZeroPageCount={() => <>{topic.length > 0 && <p>NO DATA</p>}</>}
+        containerClassName={css.pagination}
+        activeClassName={css.active}
+        forcePage={currentPage - 1}
+      />
+      {data && data.hits && data.hits.length > 0 && (
+        <ArticleList items={data.hits} />
+      )}
+      {/* <SwapiExample /> */}
     </>
   );
 }

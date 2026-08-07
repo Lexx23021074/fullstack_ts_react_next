@@ -1,20 +1,15 @@
-# Заняття 4 - Події та стан компонента
+# Заняття 7 - TanStack Query
 
-## Обробка подій
-
-- Іменування атрибутів обробників `on*`
-- Додавання обробника події
-- Посилання на функцію та анонімний колбек
-- Об'єкт події
-- Типізація об'єкта події
-
-## Стан компонента
-
-- Реактивність
-- Хук `useState`
-- Обмеження хуків
-- Асинхронність оновлення стану
-- Локальність стану з `ClickCounter`
-- Підняття стану
-- Декілька станів (зробити ефект toggle з `setIsVisible(!isVisible)`)
-- Оновлення об'єктів
+- Серверні дані та кешування
+- Інсталяція
+  [TanStack Query](https://tanstack.com/query/latest/docs/framework/react/installation)
+- Налаштування `QueryClient`
+- Налаштування `ReactQueryDevtools`
+- Хук `useQuery` та запити при монтуванні компонента
+  (https://tanstack.com/query/latest/docs/framework/react/reference/useQuery)
+  - https://swapi.info/api/people/1
+  - Ключі запиту
+- Залежні запити з `enabled`
+- Пагінація запитів
+  - `placeholderData` та `keepPreviousData`
+  - Бібліотека [React Paginate](https://www.npmjs.com/package/react-paginate)
