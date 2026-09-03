@@ -1,21 +1,33 @@
-import { fetchCategories } from "@/lib/products-api";
+import css from "./Header.module.css";
 import Link from "next/link";
 
-export default async function Header() {
-  const categories = await fetchCategories();
-  
+const Header = () => {
   return (
-    <header>
-      <nav>
-        <ul>
+    <header className={css.header}>
+      <Link
+        href="/"
+        aria-label="Home"
+      >
+        NoteHub
+      </Link>
+      <nav aria-label="Main Navigation">
+        <ul className={css.navigation}>
           <li>
             <Link href="/">Home</Link>
           </li>
           <li>
-            <Link href={`/products/${categories[0].slug}`}>Products</Link>
+            <Link href="/notes">Notes</Link>
+          </li>
+          <li>
+            <Link href="/profile">Profile</Link>
+          </li>
+          <li>
+            <Link href="/about">About</Link>
           </li>
         </ul>
       </nav>
     </header>
   );
-}
+};
+
+export default Header;
