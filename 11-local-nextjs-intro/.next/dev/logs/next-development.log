@@ -1,0 +1,7 @@
+{"timestamp":"00:00:05.063","source":"Server","level":"LOG","message":""}
+{"timestamp":"00:00:26.853","source":"Server","level":"LOG","message":"○ Compiling / ..."}
+{"timestamp":"00:45:18.262","source":"Server","level":"ERROR","message":"⨯ \"unhandledRejection:\" Error: ENOENT: no such file or directory, scandir '/mnt/frank_ssd/fson-128/ts-nodejs-react/fullstack_ts_react_next_128/11-local-nextjs-intro/app'"}
+{"timestamp":"00:45:19.763","source":"Server","level":"ERROR","message":"⨯ PageNotFoundError: Cannot find module for page: route not found /_not-found/page"}
+{"timestamp":"00:45:22.792","source":"Server","level":"LOG","message":"○ Compiling /_error ..."}
+{"timestamp":"00:45:33.509","source":"Server","level":"ERROR","message":"Error: ENOENT: no such file or directory, scandir '/mnt/frank_ssd/fson-128/ts-nodejs-react/fullstack_ts_react_next_128/11-local-nextjs-intro/app'"}
+{"timestamp":"00:45:33.514","source":"Server","level":"ERROR","message":"Error: ENOENT: no such file or directory, scandir '/mnt/frank_ssd/fson-128/ts-nodejs-react/fullstack_ts_react_next_128/11-local-nextjs-intro/app'"}
