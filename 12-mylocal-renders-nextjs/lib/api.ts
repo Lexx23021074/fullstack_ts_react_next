@@ -1,0 +1,33 @@
+// src/lib/api.ts
+
+import axios from "axios";
+
+export type Note = {
+  id: string;
+  title: string;
+  content: string;
+  categoryId: string;
+  userId: string;
+  createdAt: string;
+  updatedAt: string;
+};
+
+export type NoteListResponse = {
+  notes: Note[];
+  total: number;
+};
+
+axios.defaults.baseURL = "https://next-v1-notes-api.goit.study";
+
+export const getNotes = async () => {
+  await delay(2000);
+  const res = await axios.get<NoteListResponse>("/notes");
+  return res.data;
+};
+function delay(arg0: number) {
+  throw new Error("Function not implemented.");
+}
+export const getSingleNote = async (id: string) => {
+  const res = await axios.get<Note>(`/notes/${id}`);
+  return res.data;
+};
